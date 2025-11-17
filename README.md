@@ -51,4 +51,9 @@ Ensure the database(s) you want to connect to are up and running.
 - Connecting to MySQL
     - `docker-compose exec mysql mysql -u dbuser -p benchmark`
 
+- Connecting to SQLite
+    - First, run: `docker exec -it db-bench-sqlite /bin/sh`
+    - Next (inside the container): `cd bin/`
+    - Finally, run: `sqlite3`
+
 Credentials (and passwords) are exposed in [`docker-compose.yml`](./docker-compose.yml).
