@@ -7,7 +7,14 @@ from pathlib import Path
 
 VERSION = "3.0.1"
 
+# Any ANSI compiler
 CC = "cc"
+
+# Current values for DATABASE are: INFORMIX, DB2, TDAT (Teradata)
+#                                  SQLSERVER, SYBASE, ORACLE
+# Current values for MACHINE are:  ATT, DOS, HP, IBM, ICL, MVS, 
+#                                  SGI, SUN, U2200, VMS, LINUX, WIN32 
+# Current values for WORKLOAD are:  TPCH
 DATABASE = "SQLSERVER"
 MACHINE = "LINUX"
 WORKLOAD = "TPCH"
@@ -17,11 +24,6 @@ def build(dir: Path):
     """Builds the TPC-H dbgen tool."""
     # copy the Makefile from makefile.suite
     # need to set CC, DATABASE, MACHINE, WORKLOAD variables in Makefile
-    #
-    # CC = cc
-    # DATABASE = SQLSERVER
-    # MACHINE = LINUX
-    # WORKLOAD = TPCH
     makefile_suite = dir / "makefile.suite"
     makefile = dir / "Makefile"
 
