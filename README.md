@@ -11,8 +11,6 @@ Currently,
 
 - [Docker (>= 28.4.0)](https://docs.docker.com/get-started/get-docker/)
 
-## Running DBBench
-
 Ensure [Docker](https://docs.docker.com/get-started/get-docker/) is installed and running on your
     system; run the following command to check.
 
@@ -20,9 +18,21 @@ Ensure [Docker](https://docs.docker.com/get-started/get-docker/) is installed an
 % docker --version
 ```
 
+## Building DBBench
+
+If you are running DBBench for the first time,
+    or have made changes to any of the Docker-related files (e.g.,
+    any `Dockerfile`, `docker-compose.yml`),
+    run:
+
+```sh
+% docker-compose build
+```
+## Running DBBench
+
 The database systems supported by DBBench are managed via a Docker Compose setup;
     which enables a separate container for each database instance.
-You can start both databases by running:
+You can start all databases by running:
 
 ```sh
 % docker-compose up -d
