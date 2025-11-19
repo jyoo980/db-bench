@@ -20,7 +20,7 @@ def main():
     # Download the TPC-H dataset
     if not Path("./datasets/tpch.zip").exists():
         wget(
-            "https://tpc.org/TPC_Documents_Current_Versions/temporary_download_files/0C45C260-4DC3-46A2-B231-4C9A80F80BE7-TPC-H-Tool.zip",
+            "http://homes.cs.washington.edu/~jmsy/tmp42646/tpch.zip",
             "tpch.zip",
         )
     extract("./datasets/tpch.zip", "tpch")

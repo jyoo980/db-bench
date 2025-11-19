@@ -1,6 +1,8 @@
 services:
   postgres:
-    image: postgres:15
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
     container_name: db-bench-postgres
     environment:
       POSTGRES_DB: benchmark
@@ -9,8 +11,9 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - ./data/postgres:/var/lib/postgresql/
       - ./datasets:/datasets
+      - ./scripts:/scripts
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U dbuser -d benchmark"]
       interval: 10s
@@ -18,7 +21,9 @@ services:
       retries: 5
 
   mysql:
-    image: mysql:8.0
+    build:
+      context: .
+      dockerfile: Dockerfile.mysql
     container_name: db-bench-mysql
     environment:
       MYSQL_ROOT_PASSWORD: rootpass
@@ -30,6 +35,7 @@ services:
     volumes:
       - ./data/mysql:/var/lib/mysql
       - ./datasets:/datasets
+      - ./scripts:/scripts
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
@@ -42,7 +48,9 @@ services:
       dockerfile: Dockerfile.sqlite
     container_name: db-bench-sqlite
     volumes:
-      - sqlite_data:/data
+      - ./data/sqlite:/var/lib/sqlite
+      - ./datasets:/datasets
+      - ./scripts:/scripts
     working_dir: /data
 
 volumes:
