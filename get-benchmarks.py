@@ -27,7 +27,7 @@ def wget(url: str, file_name: str):
     print(f"Finished downloading benchmarks from '{url}' to './benchmarks/{file_name}'")
 
 
-def extract(path_to_zip: str, destination: str) -> None:
+def extract(path_to_zip: str) -> None:
     with zipfile.ZipFile(path_to_zip, "r") as zip_ref:
         zip_ref.extractall(f"./benchmarks/")
 
