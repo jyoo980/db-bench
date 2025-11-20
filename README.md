@@ -151,7 +151,8 @@ You can connect to the SQLite container and load it with the following commands:
 
 - Connecting to SQLite
     - First, run: `docker exec -it db-bench-sqlite /bin/sh`
-    - (Inside the container) run: `sqlite3 imdb.db`
+    - Run: `cd /var/lib/sqlite`
+    - Finally: `sqlite3 imdb.db`
 
 
 Run the following command to load the TPC-H dataset into the `tpch.db`
@@ -165,4 +166,5 @@ This creates the `tpch.db` file read by SQLite.
 You can connect to the SQLite container and load it with the following commands:
 - Connecting to SQLite
     - First, run: `docker exec -it db-bench-sqlite /bin/sh`
-    - (Inside the container) run: `sqlite3 tpch.db`
+    - Run: `cd /var/lib/sqlite`
+    - Finally: `sqlite3 tpch.db`
