@@ -16,7 +16,7 @@ def main():
             "https://github.com/jyoo980/join-order-benchmark/archive/refs/heads/master.zip",
             "job.zip",
         )
-    extract("./benchmarks/job.zip", "job")
+    extract("./benchmarks/job.zip")
 
     # TODO: TPC-H queries.
 
