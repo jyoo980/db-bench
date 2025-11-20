@@ -95,6 +95,19 @@ This will create the `imdb` database for the `dbuser` user,
 % docker-compose exec postgres psql -U dbuser -d imdb
 ```
 
+Run the following command to load the TPC-H dataset into the `tpch` database in the `PostgreSQL` container:
+
+```sh
+% docker exec -it db-bench-postgres /scripts/load-data-tpch.sh postgres
+```
+
+This will create the `tpch` database for the `dbuser` user,
+    which you can connect to with:
+
+```sh
+% docker-compose exec postgres psql -U dbuser -d tpch
+```
+
 ### MySQL
 
 Run the following command to load the IMDB dataset into the `imdb` database in the `MySQL` container:
@@ -111,13 +124,26 @@ This will create the `imdb` database for the `root` user,
 mysql> use imdb;
 ```
 
+Run the following command to load the TPC-H dataset into the `tpch` database in the `MySQL` container:
+
+```sh
+% docker exec -it db-bench-mysql scripts/load-data-tpch.sh mysql
+```
+
+This will create the `tpch` database for the `root` user,
+    which you can connect to with:
+```sh
+% docker-compose exec mysql mysql -u root -prootpass
+mysql> use tpch;
+```
+
 ### SQLite
 
 Run the following command to parse the IMDB dataset into the `imdb.db`
     database file required by SQLite:
 
 ```sh
-% docker exec -it db-bench-mysql scripts/load-data-imdb.sh sqlite
+% docker exec -it db-bench-sqlite scripts/load-data-imdb.sh sqlite
 ```
 
 This creates the `imdb.db` file read by SQLite.
@@ -125,4 +151,20 @@ You can connect to the SQLite container and load it with the following commands:
 
 - Connecting to SQLite
     - First, run: `docker exec -it db-bench-sqlite /bin/sh`
-    - (Inside the container) run: `sqlite3 imdb.db`
+    - Run: `cd /var/lib/sqlite`
+    - Finally: `sqlite3 imdb.db`
+
+
+Run the following command to load the TPC-H dataset into the `tpch.db`
+   database file required by SQLite:
+
+```sh
+% docker exec -it db-bench-sqlite scripts/load-data-tpch.sh sqlite
+```
+
+This creates the `tpch.db` file read by SQLite.
+You can connect to the SQLite container and load it with the following commands:
+- Connecting to SQLite
+    - First, run: `docker exec -it db-bench-sqlite /bin/sh`
+    - Run: `cd /var/lib/sqlite`
+    - Finally: `sqlite3 tpch.db`
