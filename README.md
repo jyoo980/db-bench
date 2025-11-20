@@ -179,3 +179,14 @@ You can download the benchmarks used in `DBBench` (i.e., TPC-H and JOB) by runni
 
 Which will download the TPC-H and JOB queries under `benchmarks/tpch` and `benchmarks/job`
     respectively.
+
+## Running Queries
+
+First,
+    ensure that the TPC-H and IMDB data have been loaded into each of the databases.
+Below are example commands to run queries:
+
+```sh
+# Run query 1a from the JOB benchmark on MySQL
+% docker exec -it db-bench-mysql ./scripts/run-query.sh mysql imdb ./benchmarks/job/1a.sql
+```
