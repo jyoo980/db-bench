@@ -10,6 +10,7 @@ Currently,
 ## Requirements
 
 - [Docker (>= 28.4.0)](https://docs.docker.com/get-started/get-docker/)
+- [Python (>= 3.14)](https://www.python.org/downloads/release/python-3140/)
 
 Ensure [Docker](https://docs.docker.com/get-started/get-docker/) is installed and running on your
     system; run the following command to check.
@@ -58,8 +59,8 @@ Ensure the database(s) you want to connect to are up and running.
 - Connecting to PostgreSQL
     - `docker-compose exec postgres psql -U dbuser -d benchmark`
 
-- Connecting to MySQL
-    - `docker-compose exec mysql mysql -u dbuser -p benchmark`
+- Connecting to MySQL 
+    - `docker-compose exec mysql mysql -u root -prootpass`
 
 - Connecting to SQLite
     - First, run: `docker exec -it db-bench-sqlite /bin/sh`
@@ -67,3 +68,27 @@ Ensure the database(s) you want to connect to are up and running.
     - Finally, run: `sqlite3`
 
 Credentials (and passwords) are exposed in [`docker-compose.yml`](./docker-compose.yml).
+
+## Loading Data
+
+You can download the raw data (prior to ETL) via `get-datasets.py`, e.g.,
+
+```sh
+% ./get-datasets.py
+```
+
+Which will download the data under `datasets/`
+
+### PostgreSQL
+
+TODO
+
+### MySQL
+
+Run the following command to load the IMDB dataset into the `imdb` database in the `MySQL` container:
+
+```sh
+docker exec -it db-bench-mysql scripts/load-data-imdb.sh mysql
+```
+
+This will create the `imdb` database for the `root` user.
