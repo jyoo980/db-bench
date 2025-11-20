@@ -187,6 +187,16 @@ First,
 Below are example commands to run queries:
 
 ```sh
-# Run query 1a from the JOB benchmark on MySQL
-% docker exec -it db-bench-mysql ./scripts/run-query.sh mysql imdb ./benchmarks/job/1a.sql
+# Run query 1a from the JOB benchmark on MySQL, twice
+% docker exec -it db-bench-mysql ./scripts/run-query.sh mysql imdb ./benchmarks/job/1a.sql 2
+```
+
+```sh
+# Similarly on PostgreSQL
+% docker exec -it db-bench-postgres ./scripts/run-query.sh postgres imdb ./benchmarks/job/1a.sql 2
+```
+
+```sh
+# For SQLite
+% docker exec -it db-bench-sqlite ./scripts/run-query.sh sqlite imdb ./benchmarks/job/1a.sql 2
 ```
