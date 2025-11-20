@@ -37,7 +37,7 @@ mysql)
 postgres | postgresql)
         echo "Creating PostgreSQL tables..."
         psql -U dbuser -d benchmark -f /scripts/create-imdb-schema-postgresql.sql
-        
+
         echo "Loading data into PostgreSQL tables..."
         for table in $tables; do
                 echo "Loading $table..."
@@ -46,8 +46,18 @@ postgres | postgresql)
         echo "PostgreSQL data load complete!"
         ;;
 sqlite)
-        echo "SQLite schema creation not yet implemented"
-        exit 1
+        echo "Creating SQLite database and tables..."
+        sqlite3 /data/imdb.db </scripts/create-imdb-schema-sqlite.sql
+
+        echo "Loading data into SQLite tables..."
+        for table in $tables; do
+                echo "Loading $table..."
+                sqlite3 /data/imdb.db <<EOF
+.mode csv
+.import $imdb_files_directory/$table.csv $table
+EOF
+        done
+        echo "SQLite data load complete!"
         ;;
 *)
         echo "Unknown database type: $DB_TYPE"

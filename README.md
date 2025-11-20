@@ -110,3 +110,19 @@ This will create the `imdb` database for the `root` user,
 % docker-compose exec mysql mysql -u root -prootpass
 mysql> use imdb;
 ```
+
+### SQLite
+
+Run the following command to parse the IMDB dataset into the `imdb.db`
+    database file required by SQLite:
+
+```sh
+% docker exec -it db-bench-mysql scripts/load-data-imdb.sh sqlite
+```
+
+This creates the `imdb.db` file read by SQLite.
+You can connect to the SQLite container and load it with the following commands:
+
+- Connecting to SQLite
+    - First, run: `docker exec -it db-bench-sqlite /bin/sh`
+    - (Inside the container) run: `sqlite3 imdb.db`
