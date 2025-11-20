@@ -52,7 +52,6 @@ services:
       - ./data/sqlite:/var/lib/sqlite
       - ./datasets:/datasets
       - ./scripts:/scripts
-    working_dir: /data
 
 volumes:
   postgres_data:

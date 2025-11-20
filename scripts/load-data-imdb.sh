@@ -11,6 +11,7 @@ DB_TYPE=$1
 
 tables="aka_name aka_title cast_info char_name comp_cast_type company_name company_type complete_cast info_type keyword kind_type link_type movie_companies movie_info movie_info_idx movie_keyword movie_link name person_info role_type title"
 imdb_files_directory="/datasets/imdb/IMDB"
+data_directory="/var/lib" # mount location within Docker
 
 # Create the tables based on database type
 case $DB_TYPE in
@@ -47,12 +48,12 @@ postgres | postgresql)
         ;;
 sqlite)
         echo "Creating SQLite database and tables..."
-        sqlite3 /data/imdb.db </scripts/create-imdb-schema-sqlite.sql
+        sqlite3 $data_directory/sqlite/imdb.db </scripts/create-imdb-schema-sqlite.sql
 
         echo "Loading data into SQLite tables..."
         for table in $tables; do
                 echo "Loading $table..."
-                sqlite3 /data/imdb.db <<EOF
+                sqlite3 $data_directory/sqlite/imdb.db <<EOF
 .mode csv
 .import $imdb_files_directory/$table.csv $table
 EOF
