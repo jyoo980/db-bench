@@ -81,14 +81,32 @@ Which will download the data under `datasets/`
 
 ### PostgreSQL
 
-TODO
+Run the following command to load the IMDB dataset into the `imdb` database in the `PostgreSQL` container:
+
+```sh
+
+% docker exec -it db-bench-postgres /scripts/load-data-imdb.sh postgres
+```
+
+This will create the `imdb` database for the `dbuser` user,
+    which you can connect to with:
+
+```sh
+% docker-compose exec postgres psql -U dbuser -d imdb
+```
 
 ### MySQL
 
 Run the following command to load the IMDB dataset into the `imdb` database in the `MySQL` container:
 
 ```sh
-docker exec -it db-bench-mysql scripts/load-data-imdb.sh mysql
+% docker exec -it db-bench-mysql scripts/load-data-imdb.sh mysql
 ```
 
-This will create the `imdb` database for the `root` user.
+This will create the `imdb` database for the `root` user,
+    which you can connect to with:
+
+```sh
+% docker-compose exec mysql mysql -u root -prootpass
+mysql> use imdb;
+```

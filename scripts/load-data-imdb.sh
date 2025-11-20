@@ -35,7 +35,15 @@ mysql)
         echo "MySQL data load complete!"
         ;;
 postgres | postgresql)
+        echo "Creating PostgreSQL tables..."
         psql -U dbuser -d benchmark -f /scripts/create-imdb-schema-postgresql.sql
+        
+        echo "Loading data into PostgreSQL tables..."
+        for table in $tables; do
+                echo "Loading $table..."
+                psql -U dbuser -d imdb -c "\COPY $table FROM '$imdb_files_directory/$table.csv' WITH (FORMAT csv, DELIMITER ',');"
+        done
+        echo "PostgreSQL data load complete!"
         ;;
 sqlite)
         echo "SQLite schema creation not yet implemented"
