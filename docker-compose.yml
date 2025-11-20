@@ -25,6 +25,7 @@ services:
       context: .
       dockerfile: Dockerfile.mysql
     container_name: db-bench-mysql
+    command: --local-infile=1 --secure-file-priv=""
     environment:
       MYSQL_ROOT_PASSWORD: rootpass
       MYSQL_DATABASE: benchmark
