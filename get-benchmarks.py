@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 import urllib.request
 import zipfile
+import subprocess
 
 from pathlib import Path
 
@@ -17,8 +18,44 @@ def main():
             "job.zip",
         )
     extract("./benchmarks/job.zip")
+    try:
+        subprocess.run(
+            ["mv", "./benchmarks/join-order-benchmark-master/", "./benchmarks/job"]
+        )
+    except subprocess.CalledProcessError as e:
+        print(f"Command failed with return code {e.returncode}")
+        print("Error output:", e.stderr)
 
-    # TODO: TPC-H queries.
+    # Download the TPC-H queries
+    if not Path("./benchmarks/tpch.zip").exists():
+        wget(
+            "https://github.com/jyoo980/doris/archive/refs/heads/master.zip",
+            "tpch.zip",
+        )
+    extract("./benchmarks/tpch.zip")
+
+    # Create the folder to copy the TPC-H queries to.
+    tpch_query_folder = Path("./benchmarks/tpch")
+    if not tpch_query_folder.exists():
+        tpch_query_folder.mkdir(parents=True)
+    try:
+        subprocess.run(
+            [
+                "cp",
+                "-r",
+                "./benchmarks/doris-master/tools/tpch-tools/queries/",
+                "./benchmarks/tpch/",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        subprocess.run(["rm", "-rf", "./benchmarks/doris-master/"])
+    except subprocess.CalledProcessError as e:
+        print(f"Command failed with return code {e.returncode}")
+        print("Error output:", e.stderr)
+
+    # Set up TPC-H queries
 
 
 def wget(url: str, file_name: str):

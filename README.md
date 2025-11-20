@@ -168,3 +168,14 @@ You can connect to the SQLite container and load it with the following commands:
     - First, run: `docker exec -it db-bench-sqlite /bin/sh`
     - Run: `cd /var/lib/sqlite`
     - Finally: `sqlite3 tpch.db`
+
+## Downloading Benchmarks
+
+You can download the benchmarks used in `DBBench` (i.e., TPC-H and JOB) by running the following:
+
+```sh
+% ./get-benchmarks.py
+```
+
+Which will download the TPC-H and JOB queries under `benchmarks/tpch` and `benchmarks/job`
+    respectively.
