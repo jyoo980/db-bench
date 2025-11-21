@@ -57,6 +57,9 @@ def time_query(database_type: str, database_name: str, query_file: Path, iterati
     else:
         raise NotImplementedError(f"Timing not implemented for database type: {database_type}")
 
+    if len(execution_times) != iterations:
+        raise ValueError(f"Output parsing failed: {result.stdout}")
+
     print(f" execution times (ms): {execution_times}")
     return execution_times
 

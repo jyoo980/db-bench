@@ -43,12 +43,17 @@ if __name__ == "__main__":
             filtered_query_names.append(q)
             filtered_times.append(t)
 
+    # convert to common unit
+    time_unit = 's'
+    if database_type != 'sqlite':
+        filtered_times = [t / 1000.0 for t in filtered_times]  # convert ms to s
+
     # Create bar plot
     fig_width = max(10, len(filtered_query_names) * 0.25)  # Minimum 10 inches, 0.25 inches per bar
     plt.figure(figsize=(fig_width, 4))
     plt.title(f'Query Execution Times ({database_type})')
     plt.xlabel('Queries')
-    plt.ylabel('Average Execution Time (ms)')
+    plt.ylabel(f'Average Execution Time ({time_unit})')
 
     plt.bar(filtered_query_names, filtered_times, color='skyblue')
     plt.xticks(rotation=45, ha='right')  # Rotate labels 45 degrees and align right
