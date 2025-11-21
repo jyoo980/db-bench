@@ -200,3 +200,10 @@ Below are example commands to run queries:
 # For SQLite
 % docker exec -it db-bench-sqlite ./scripts/run-query.sh sqlite imdb ./benchmarks/job/1a.sql 2
 ```
+
+
+
+```sh
+# Run TPC-H query 6 on PostgreSQL, three times
+% docker exec -it db-bench-postgres ./scripts/run-query.sh postgres tpch ./benchmarks/tpch/queries/q6.sql 3
+```
