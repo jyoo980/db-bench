@@ -5,6 +5,19 @@ import subprocess
 
 from pathlib import Path
 
+TPCH_Q15 = """with
+revenue0 (supplier_no, total_revenue) as (
+select
+    l_suppkey,
+    sum(l_extendedprice * (1 - l_discount))
+from
+    lineitem
+where
+    l_shipdate >= date '1996-01-01'
+    and l_shipdate < date '1996-01-01' + interval '3' month
+group by
+    l_suppkey)"""
+
 
 def main():
     benchmark_dir = Path("./benchmarks")
@@ -22,6 +35,31 @@ def main():
         subprocess.run(
             ["mv", "./benchmarks/join-order-benchmark-master/", "./benchmarks/job"]
         )
+
+        # remove fkindexes.sql
+        subprocess.run(
+            [
+                "rm",
+                "-f",
+                "./benchmarks/job/fkindexes.sql",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
+        # remove schema.sql
+        subprocess.run(
+            [
+                "rm",
+                "-f",
+                "./benchmarks/job/schema.sql",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
     except subprocess.CalledProcessError as e:
         print(f"Command failed with return code {e.returncode}")
         print("Error output:", e.stderr)
@@ -55,7 +93,11 @@ def main():
         print(f"Command failed with return code {e.returncode}")
         print("Error output:", e.stderr)
 
-    # Set up TPC-H queries
+    # Fix TPC-H q15 by prepending the with clause
+    q15_path = Path("./benchmarks/tpch/queries/q15.sql")
+    original_q15 = q15_path.read_text()
+    fixed_q15 = TPCH_Q15 + "\n" + original_q15
+    q15_path.write_text(fixed_q15)
 
 
 def wget(url: str, file_name: str):
