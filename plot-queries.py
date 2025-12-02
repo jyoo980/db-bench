@@ -18,30 +18,42 @@ if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument('input_file', type=Path, help='Path to the JSON file containing query timing results')
     parser.add_argument('-o', '--output_file', type=Path, help='Path to save the output plot image', default=Path('output.png'))
+    parser.add_argument('--filter', type=float, help='Filter threshold as a percentage of max time [default: 0.05]', default=FILTER_PCT)
     args = parser.parse_args()
 
     input_file: Path = args.input_file
     output_file: Path = args.output_file
+    filter_pct: float = args.filter
 
     # Load timing results from JSON file
     with open(input_file, 'r') as f:
         data = json.load(f)
         database_type: str = data['database_type']
-        results: dict[str, list[float]] = data['results']
+        results: dict[str, list[float] | None] = data['results']
 
     # sort queries
     query_paths = sorted(results.keys(), key=natural_sort_key)
-    times = [statistics.mean(results[q]) for q in query_paths]
     query_names = [Path(q).stem for q in query_paths]
 
+    # compute times
+    times: dict[str, float] = {}
+    for path in query_paths:
+        exec_times = results[path]
+        if exec_times is not None:
+            times[path] = statistics.mean(exec_times)
+
+    # maximum time
+    max_time = max(times.values())
+
     # filter away those that are less than 1% of the max time
-    max_time = max(times)
     filtered_query_names = []
     filtered_times = []
-    for q, t in zip(query_names, times):
-        if t >= FILTER_PCT * max_time:
-            filtered_query_names.append(q)
-            filtered_times.append(t)
+    for name, path in zip(query_names, query_paths):
+        if path in times:
+            time = times[path]
+            if time >= filter_pct * max_time:
+                filtered_query_names.append(name)
+                filtered_times.append(time)
 
     # convert to common unit
     time_unit = 's'

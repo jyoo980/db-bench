@@ -26,7 +26,7 @@ services:
       context: .
       dockerfile: Dockerfile.mysql
     container_name: db-bench-mysql
-    command: --local-infile=1 --secure-file-priv=""
+    command: --local-infile=1 --secure-file-priv="" --tmpdir=/var/lib/mysql/tmp
     environment:
       MYSQL_ROOT_PASSWORD: rootpass
       MYSQL_DATABASE: benchmark
@@ -39,6 +39,9 @@ services:
       - ./datasets:/datasets
       - ./benchmarks:/benchmarks
       - ./scripts:/scripts
+      # - /data/tmp/mysql:/var/lib/mysql/tmp (leviathan)
+    tmpfs:
+      - /tmp:size=16G,mode=1777
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
