@@ -80,6 +80,7 @@ sqlite)
         # Prepare query with optional EXPLAIN ANALYZE
         if [ "$EXPLAIN_MODE" != "0" ]; then
                 QUERY=".timer on
+EXPLAIN QUERY PLAN
 $(cat "$QUERY_FILE")"
         else
                 QUERY=$(cat "$QUERY_FILE")
